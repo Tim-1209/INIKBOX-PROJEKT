@@ -12,7 +12,7 @@
   GPIO 10     SCL (I2C) - Sensor und Display
 
   Bauteile am I2C-Bus und ihre Adressen
-  BMP280   0x76   Luftdruck und Temperatur
+  BMP280   0x77   Luftdruck und Temperatur
   AHT20    0x38   Luftfeuchte und Temperatur
   Display  0x3C   OLED, 64 x 48 Pixel
 
@@ -102,10 +102,13 @@ void sendeSeite() {
   seite += "<title>IniK-Box</title></head><body>";
   seite += "<h1>Meine IniK-Box</h1>";
   seite += "<p>Temperatur: " + String(temperatur, 1) + " &deg;C</p>";
-
-  // Luftfeuchtigkeit und Luftdruck auf der Webseite anzeigen
   seite += "<p>Luftfeuchtigkeit: " + String(feuchte, 1) + " %</p>";
   seite += "<p>Luftdruck: " + String(druck, 1) + " hPa</p>";
+
+  // Zusatzaufgabe: Warnung bei zu niedriger oder zu hoher Luftfeuchtigkeit
+  if (feuchte < 30 || feuchte > 60) {
+    seite += "<p style='color:red; font-weight:bold;'>WARNUNG: Luftfeuchtigkeit ausserhalb des Bereichs!</p>";
+  }
 
   seite += "</body></html>";
   server.send(200, "text/html", seite);
@@ -123,7 +126,7 @@ void setup() {
   display.sendBuffer();
 
   if (!aht.begin())     Serial.println("AHT20 meldet sich nicht (0x38)");
-  if (!bmp.begin(0x77)) Serial.println("BMP280 meldet sich nicht (0x76)");
+  if (!bmp.begin(0x77)) Serial.println("BMP280 meldet sich nicht (0x77)");
 
   // ---------- ins WLAN ----------
   WiFi.mode(WIFI_STA);
